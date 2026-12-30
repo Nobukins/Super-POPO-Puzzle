@@ -1,4 +1,4 @@
-// ポポランド3 フュージョン (しさく) ほんたい: 入力・アニメ・描画・画面の きりかえ
+// スーパー ポポ パズル (しさく) ほんたい: 入力・アニメ・描画・画面の きりかえ
 (function () {
   "use strict";
   const L = window.PopoLogic;
@@ -651,7 +651,7 @@
     AU.bgmStop();
     const items = STAGES.map((s, i) => `<button class="stage" data-stage="${i}" aria-label="ステージ ${i + 1} ${s.name}"><b>${i + 1}</b><i>${progress.stars[i] ? starText(progress.stars[i]) : ""}</i></button>`).join("");
     showPanel(`
-      <h1>スーパー ポポランド 3<small>フュージョン (しさくばん)</small></h1>
+      <h1>スーパー ポポ パズル<small>しさくばん</small></h1>
       <div class="spacer"></div>
       <button class="big" data-act="start">はじめる</button>
       <div class="stages">${items}</div>

@@ -1,4 +1,4 @@
-// ポポランド3 (しさく) の 音。WebAudio で その場で つくる (すべて オリジナル)
+// スーパー ポポ パズル (しさく) の 音。WebAudio で その場で つくる (すべて オリジナル)
 (function () {
   "use strict";
   let ctx = null, master = null, bgmGain = null, muted = false;
