@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>フュージョン てきずかん</title>
+<meta name="claude:search" content="スーパー ポポランド 3 フュージョン (しさく) に 出てくる 敵の ずかんです。ゴロン、ピョン、がったいで うまれる ゴロピョン、せかいを まわす グルリン、トゲトゲ、フワリン、ネムリン、マネリン、ボムリン、カブリンの 10 しゅるいを、ゲームと 同じ ドット絵、たおしかた、出てくる ステージ、段の 前での 動きの 図で 見られます。敵一覧、モンスター図鑑。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:#fff7fb;color:#2a1650;font:500 16px/1.6 "Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif;overflow-x:clip}
+canvas{image-rendering:pixelated;display:block}
+header{background:linear-gradient(#3a2f7a,#8d6fd1);color:#fff;text-align:center;padding-top:32px;overflow:hidden}
+h1{margin:0;font-size:clamp(26px,7.2vw,50px);line-height:1.1}
+header p{margin:8px 16px 0}
+#cast{display:flex;justify-content:center;align-items:flex-end;gap:12px 2%;flex-wrap:wrap;max-width:760px;margin:24px auto 0;padding:0 12px}
+#cast canvas{width:17%}
+#wall{height:64px;background-size:64px 64px;image-rendering:pixelated}
+main{max-width:1000px;margin:auto;padding:36px 16px}
+h2{font-size:28px;line-height:1.2;margin:0 0 16px}
+section+section{margin-top:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+article{background:#fff;border:3px solid #2a1650;border-radius:18px;overflow:hidden}
+.pic{display:flex;justify-content:center;align-items:center;gap:20px;height:170px}
+.pic canvas{width:112px;height:112px}
+.txt{padding:14px 18px 18px}
+h3{margin:0;font-size:24px;line-height:1.3}
+.txt p{margin:6px 0 10px}
+.txt small{display:block;font-size:14px;font-weight:700;color:#a3205c}
+#poses{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:0}
+figure{margin:0;text-align:center;background:#ffd3e6;border-radius:16px;padding:14px 8px}
+#foes{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+#eq{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;font-size:28px;font-weight:700;background:#ecdcff}#eq canvas{margin:0;width:22%;max-width:110px;height:auto}
+#ways canvas{width:min(100%,280px);height:auto}
+.txt b{color:#a3205c}
+figure canvas{width:96px;height:96px;margin:auto}
+</style></head><body>
+<header><h1>フュージョン てきずかん</h1><p>ポポランド3 フュージョンの てき 10しゅるい</p>
+<div id="cast"></div><div id="wall"></div></header>
+<main>
+<section><h2>てきの しょうかい</h2><div class="grid" id="foes"></div></section>
+<section><h2>がったいの しくみ</h2><figure id="eq"></figure></section>
+<section><h2>だんの まえで どう うごく？</h2><div class="grid" id="ways"></div></section>
+</main>
+<script src="../js/sprites.js"></script><script src="../js/art.js"></script><script src="../js/stages.js"></script>
+<script>{
+const A=POPO3_ART,$=i=>document.getElementById(i);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const live=[];
+// 絵の名前: "p:ポーズ,ポーズ" はポポ、"ring" はわっか、ほかは art.js の名前
+function make(n){
+  const c=document.createElement('canvas');
+  const f=n.startsWith('p:')?n.slice(2).split(',').map(A.popo):n==='ring'?null:[A.sprite(n)];
+  c.width=c.height=f?f[0].width:32;
+  const g=c.getContext('2d');
+  const draw=t=>{g.clearRect(0,0,c.width,c.height);g.drawImage(f?f[Math.floor(t*5)%f.length]:A.ring(t),0,0)};
+  draw(0);if(!f||f.length>1)live.push(draw);
+  return c;
+}
+function where(ch){
+  return POPO3_STAGES.map((s,i)=>[i+1,s.map.join('').split(ch).length-1]).filter(x=>x[1]);
+}
+const both=POPO3_STAGES.map((s,i)=>/E/.test(s.map.join(''))&&/Y/.test(s.map.join(''))?i+1:0).filter(Boolean);
+const list=ch=>{const w=where(ch);return `ステージ ${w.map(x=>x[0]).join('・')}（あわせて ${w.reduce((a,x)=>a+x[1],0)}ひき）`};
+for(const [name,bg,pic,text,beat,at] of [
+ ['ゴロン','#d4dbff','goron','石の こ。ポポが 1かい うごくと、よこに 1ぽ おいかけてくる。だんは のぼれない。','上に おちて ふむか、ポポばこを おとす',list('E')],
+ ['ピョン','#fff0b8','pyon','ばねの こ。よこに 1ぽ おいかけてくる。1だんなら とびのれるので、ゴロンより しつこい。','上に おちて ふむか、ポポばこを おとす',list('Y')],
+ ['ゴロピョン','#ecdcff','goropyon','ゴロンと ピョンが がったいした すがた。1かいに 2ほ うごいて、1だんなら とびのれる。いちばん てごわい！','上に おちて ふむか、ポポばこを おとす',`ステージ ${both.join('・')}（ぶつかると うまれる）`],
+ ['グルリン','#c9f2ee','gururin','コマの こ。まん中の ブロックの 中から、3かいごとに せかいを ランダムに まわす。やじるしが つぎの むき、下の 玉が のこりの 回数。','たおせない。よこくを 見て さくせんを たてよう',list('R')],
+ ['トゲトゲ','#ffd3e6','spike','うごかないけど、ポポが さわると ミス。ほかの てきや はこは、トゲトゲの ところで とまるよ。','たおせない。よけて すすもう',list('x')],
+ ['フワリン','#d5efff','fuwarin','上に おちる 風船の こ。てんじょうを よこに 1ぽずつ おいかけてくる。せかいを まわすと、はんたいがわへ とんでいく。','上に おちて ふむと パン！ 下から あたってきても われる',list('F')],
+ ['ネムリン','#dfe2ff','nemurin,nemurinUp','ふだんは ねている。ポポが 2マス いないに くると おきて、つぎから 1かいに 2ほ はしってくる。','上に おちて ふむか、ポポばこを おとす。ちかづかないのも 手',list('N')],
+ ['マネリン','#fff0b8','manerin','かがみの こ。ポポが 右へ あるくと 左へ、左へ あるくと 右へ うごく。まつ・まわすの ときは うごかない。','上に おちて ふむか、ポポばこを おとす',list('M')],
+ ['ボムリン','#ffdcd2','bomurin','ばくだんの こ。よこに 1ぽ おいかけてくる。たおすと ばくはつして、上下左右の ブロックや トゲトゲ、てきを けしてしまう。','上に おちて ふむと ドカン！ ポポは へいき',list('O')],
+ ['カブリン','#e4e8f2','kaburin','とがった かぶとの こ。よこに 1ぽ おいかけてくる。上に おちると ポポの ほうが ミス！','ポポばこを おとす。ボムリンの ばくはつも きく',list('K')]]){
+  const a=document.createElement('article');
+  a.innerHTML=`<div class="pic" style="background:${bg}"></div><div class="txt"><h3>${name}</h3><p>${text}</p><p><b>たおしかた:</b> ${beat}</p><small>出るところ: ${at}</small></div>`;
+  a.firstChild.append(...pic.split(',').map(make));$('foes').append(a);
+}
+$('cast').append(...['goron','pyon','goropyon','gururin','spike','fuwarin','nemurin','manerin','bomurin','kaburin'].map(make));
+$('wall').style.backgroundImage=`url(${A.wall(4).toDataURL()})`;
+$('eq').append(make('goron'),'＋',make('pyon'),'＝',make('goropyon'));
+// 段の 前に いる 敵が 1 ターンで どこまで くるか (js/logic.js の chase と 同じ うごき)
+for(const [n,l,path] of [['goron','ゴロン: だんで とまる',[]],['pyon','ピョン: 1ぽで だんの 上へ',[[2,1]]],['goropyon','ゴロピョン: とびのって もう 1ぽ',[[2,1],[3,1]]]]){
+  const c=document.createElement('canvas'),g=c.getContext('2d'),T=32;c.width=T*6;c.height=T*4;g.imageSmoothingEnabled=false;
+  for(let y=0;y<4;y++)for(let x=0;x<6;x++){
+    if(y>2||(y===2&&x>1))g.drawImage(A.wall(1),x*T,y*T,T,T);
+    else{g.fillStyle=(x+y)%2?'#f1ecff':'#ffffff';g.fillRect(x*T,y*T,T,T)}}
+  const last=path[path.length-1]||[1,2];
+  if(path.length){g.globalAlpha=.35;for(const [x,y] of [[1,2],...path.slice(0,-1)])g.drawImage(A.sprite(n),x*T,y*T,T,T);g.globalAlpha=1}
+  g.drawImage(A.sprite(n),last[0]*T,last[1]*T,T,T);g.drawImage(A.popo('left1'),5*T,T,T,T);
+  const f=document.createElement('figure'),t=document.createElement('figcaption');t.textContent=l;f.append(c,t);$('ways').append(f);
+}
+if(!still){const loop=ms=>{live.forEach(d=>d(ms/1000));requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+}</script></body></html>
