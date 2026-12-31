@@ -6,7 +6,11 @@
 
 ## 遊び方
 
-`index.html` をブラウザで開くと遊べます。ビルドは不要です。敵図鑑は `zukan/index.html` です。
+- ゲーム: https://nobukins.github.io/Super-POPO-Puzzle/
+- 敵図鑑: https://nobukins.github.io/Super-POPO-Puzzle/zukan/
+
+`main` に push すると、全ステージが解けることを確かめてから自動で公開します。
+手元では `index.html` をブラウザで開くと遊べます。ビルドは不要です。
 
 | 操作 | キー | 画面のボタン |
 |---|---|---|
