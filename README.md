@@ -28,3 +28,7 @@
 - `js/game.js`: 入力、アニメーション、画面
 - `tools/check.js`: 全ステージが解けるかの確認（`node tools/check.js`）
 - `tools/gen_*.js`: ステージ候補の自動生成。例: `node tools/gen_enemies.js fuwa 5 20`（名前、乱数の種、秒数）。結果は `tools/out/` に出ます
+
+## ライセンス・クレジット
+
+[LICENSE](LICENSE) と [CREDITS.md](CREDITS.md) を 見てください。
